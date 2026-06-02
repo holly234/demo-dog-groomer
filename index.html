@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pawfect Grooming Studio offers refined, gentle dog grooming and spa treatments in a calm, hygienic environment.">
+  <title>Pawfect Grooming Studio | Extraordinary Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F7F3EC", ivory: "#FEFCF8", sand: "#E8DED0",
+            latte: "#CBB8A1", cocoa: "#806B5B", ink: "#302B28", gold: "#B89663"
+          },
+          fontFamily: { serif: ["Italiana", "serif"], sans: ["DM Sans", "sans-serif"] },
+          boxShadow: { soft: "0 18px 50px rgba(82, 65, 50, .10)" }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #fefcf8; color: #302b28; }
+    ::selection { background: #e8ded0; color: #302b28; }
+    .image-cover { width: 100%; height: 100%; object-fit: cover; }
+    .eyebrow { letter-spacing: .23em; text-transform: uppercase; font-size: .68rem; font-weight: 700; color: #806b5b; }
+    .soft-line { border-color: rgba(128, 107, 91, .20); }
+    .btn-fill, .btn-line, .arrow-button, .service-card, .gallery-card { transition: all .45s cubic-bezier(.2,.7,.2,1); }
+    .btn-fill:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(83, 66, 51, .18); background: #6f5b4d; }
+    .btn-line:hover { color: #806b5b; border-color: #806b5b; transform: translateY(-3px); }
+    .service-card:hover { transform: translateY(-9px); box-shadow: 0 24px 50px rgba(82, 65, 50, .14); }
+    .service-card:hover .arrow-button { color: #fefcf8; background: #806b5b; transform: rotate(-35deg); }
+    .service-card:hover img, .gallery-card:hover img { transform: scale(1.06); }
+    .service-card img, .gallery-card img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .mobile-panel { transition: max-height .45s ease, opacity .35s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    .mobile-panel.open { max-height: 420px; opacity: 1; }
+    .menu-line { transition: transform .3s ease, opacity .3s ease; transform-origin: center; }
+    .menu-open .menu-line:first-child { transform: translateY(5px) rotate(45deg); }
+    .menu-open .menu-line:nth-child(2) { opacity: 0; }
+    .menu-open .menu-line:last-child { transform: translateY(-5px) rotate(-45deg); }
+    .grain { background-image: radial-gradient(rgba(128,107,91,.12) .55px, transparent .55px); background-size: 6px 6px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+  <header id="navbar" class="absolute top-0 z-50 w-full border-b soft-line bg-ivory/90 backdrop-blur-sm">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="Pawfect Grooming Studio home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 text-cocoa">
+          <svg viewBox="0 0 32 32" class="h-5 w-5 fill-current" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="7" ry="6"/><ellipse cx="8.5" cy="13" rx="3" ry="4"/><ellipse cx="15" cy="9" rx="3" ry="4"/><ellipse cx="23" cy="13" rx="3" ry="4"/></svg>
+        </span>
+        <span><span class="block font-serif text-xl leading-none">Pawfect</span><span class="mt-1 block text-[8px] font-bold uppercase tracking-[.30em] text-cocoa">Grooming Studio</span></span>
+      </a>
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+        <a class="text-xs font-bold uppercase tracking-[.14em] hover:text-cocoa" href="#home">Home</a>
+        <a class="text-xs font-bold uppercase tracking-[.14em] hover:text-cocoa" href="#services">Services</a>
+        <a class="text-xs font-bold uppercase tracking-[.14em] hover:text-cocoa" href="#about">About</a>
+        <a class="text-xs font-bold uppercase tracking-[.14em] hover:text-cocoa" href="#gallery">Gallery</a>
+        <a class="text-xs font-bold uppercase tracking-[.14em] hover:text-cocoa" href="#pricing">Pricing</a>
+        <a class="text-xs font-bold uppercase tracking-[.14em] hover:text-cocoa" href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn-fill hidden rounded-full bg-cocoa px-6 py-3 text-xs font-bold uppercase tracking-[.14em] text-white sm:block">Book Appointment</a>
+      <button id="menu-button" class="flex h-11 w-11 flex-col items-center justify-center gap-[3px] rounded-full border border-cocoa/25 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+        <span class="menu-line h-px w-4 bg-ink"></span><span class="menu-line h-px w-4 bg-ink"></span><span class="menu-line h-px w-4 bg-ink"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="mobile-panel border-t soft-line bg-ivory lg:hidden">
+      <nav class="flex flex-col px-6 py-4" aria-label="Mobile navigation">
+        <a class="border-b soft-line py-3 text-sm" href="#home">Home</a><a class="border-b soft-line py-3 text-sm" href="#services">Services</a><a class="border-b soft-line py-3 text-sm" href="#about">About</a><a class="border-b soft-line py-3 text-sm" href="#gallery">Gallery</a><a class="border-b soft-line py-3 text-sm" href="#pricing">Pricing</a><a class="py-3 text-sm" href="#contact">Contact</a>
+        <a href="#contact" class="btn-fill mt-3 rounded-full bg-cocoa px-5 py-3 text-center text-xs font-bold uppercase tracking-[.14em] text-white">Book Appointment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="relative flex min-h-screen items-center overflow-hidden bg-cream pt-28">
+      <div class="grain absolute inset-0 opacity-40"></div>
+      <div class="absolute -left-20 bottom-0 h-72 w-72 rounded-full border border-gold/20"></div>
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-14 pt-8 lg:grid-cols-[1.02fr_.98fr] lg:items-center lg:px-8 lg:pb-20">
+        <div class="max-w-2xl">
+          <p class="hero-copy eyebrow mb-6">Boutique dog grooming &amp; spa</p>
+          <h1 class="hero-copy font-serif text-[4.15rem] leading-[.98] sm:text-7xl lg:text-[6.5rem]">Extraordinary care,<br><span class="text-cocoa">beautifully</span> given.</h1>
+          <p class="hero-copy mt-7 max-w-xl text-base leading-7 text-cocoa sm:text-lg">Gentle hands, premium products and a quiet, stress-free approach. Every appointment is designed around your dog's comfort and wellbeing.</p>
+          <div class="hero-copy mt-9 flex flex-wrap gap-4">
+            <a href="#contact" class="btn-fill rounded-full bg-cocoa px-7 py-4 text-xs font-bold uppercase tracking-[.14em] text-white">Book Appointment</a>
+            <a href="#services" class="btn-line rounded-full border border-cocoa/40 px-7 py-4 text-xs font-bold uppercase tracking-[.14em]">Explore Services</a>
+          </div>
+        </div>
+        <div class="hero-visual relative mx-auto w-full max-w-xl">
+          <div class="absolute -left-6 top-14 hidden h-[72%] w-[80%] rounded-[12rem_12rem_1rem_1rem] border border-gold/50 sm:block"></div>
+          <div class="hero-image relative h-[27rem] overflow-hidden rounded-[11rem_11rem_1rem_1rem] shadow-soft sm:h-[39rem]">
+            <img class="image-cover" src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1000&q=90" alt="A clean, well-groomed dog outdoors">
+          </div>
+          <div class="absolute -bottom-5 -left-2 rounded-sm bg-ivory px-5 py-4 shadow-soft sm:-left-12">
+            <p class="font-serif text-3xl text-cocoa">10+</p><p class="text-[9px] font-bold uppercase tracking-[.22em]">Years of gentle care</p>
+          </div>
+        </div>
+        <div class="trust-list col-span-full mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-sm border soft-line bg-cocoa/15 lg:grid-cols-4">
+          <div class="trust-item bg-ivory px-4 py-5 text-center"><p class="text-xs font-bold uppercase tracking-[.12em]">Premium Products</p></div>
+          <div class="trust-item bg-ivory px-4 py-5 text-center"><p class="text-xs font-bold uppercase tracking-[.12em]">Experienced Groomers</p></div>
+          <div class="trust-item bg-ivory px-4 py-5 text-center"><p class="text-xs font-bold uppercase tracking-[.12em]">Stress-Free Environment</p></div>
+          <div class="trust-item bg-ivory px-4 py-5 text-center"><p class="text-xs font-bold uppercase tracking-[.12em]">Safe &amp; Hygienic Care</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="bg-ivory py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div><p class="eyebrow mb-4">The studio menu</p><h2 class="font-serif text-5xl leading-tight sm:text-7xl">Signature treatments</h2></div>
+          <p class="max-w-sm text-sm leading-7 text-cocoa">Considered care for every coat, age and temperament, delivered at an unhurried pace.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="service-card overflow-hidden rounded-t-full rounded-b-lg bg-cream shadow-soft">
+            <div class="h-60 overflow-hidden"><img class="image-cover" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=700&q=85" alt="Groomed dog relaxing"></div>
+            <div class="p-6"><p class="eyebrow">01</p><h3 class="mt-3 font-serif text-3xl">Full Grooming</h3><p class="mt-3 text-sm leading-6 text-cocoa">A complete wash, style, trim and finishing treatment.</p><a href="#contact" aria-label="Book Full Grooming" class="arrow-button mt-5 flex h-9 w-9 items-center justify-center rounded-full border border-cocoa/30 text-cocoa">↗</a></div>
+          </article>
+          <article class="service-card overflow-hidden rounded-t-full rounded-b-lg bg-cream shadow-soft">
+            <div class="h-60 overflow-hidden"><img class="image-cover" src="https://images.unsplash.com/photo-1581888227599-779811939961?auto=format&fit=crop&w=700&q=85" alt="Dog after a gentle bath and dry"></div>
+            <div class="p-6"><p class="eyebrow">02</p><h3 class="mt-3 font-serif text-3xl">Bath &amp; Dry</h3><p class="mt-3 text-sm leading-6 text-cocoa">A calming cleanse with coat-specific premium products.</p><a href="#contact" aria-label="Book Bath and Dry" class="arrow-button mt-5 flex h-9 w-9 items-center justify-center rounded-full border border-cocoa/30 text-cocoa">↗</a></div>
+          </article>
+          <article class="service-card overflow-hidden rounded-t-full rounded-b-lg bg-cream shadow-soft">
+            <div class="h-60 overflow-hidden"><img class="image-cover" src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=700&q=85" alt="Small dog looking happy and cared for"></div>
+            <div class="p-6"><p class="eyebrow">03</p><h3 class="mt-3 font-serif text-3xl">Nail Trimming</h3><p class="mt-3 text-sm leading-6 text-cocoa">Thoughtful paw care for comfort, balance and ease.</p><a href="#contact" aria-label="Book Nail Trimming" class="arrow-button mt-5 flex h-9 w-9 items-center justify-center rounded-full border border-cocoa/30 text-cocoa">↗</a></div>
+          </article>
+          <article class="service-card overflow-hidden rounded-t-full rounded-b-lg bg-cream shadow-soft">
+            <div class="h-60 overflow-hidden"><img class="image-cover" src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=700&q=85" alt="Dog enjoying a wellness moment"></div>
+            <div class="p-6"><p class="eyebrow">04</p><h3 class="mt-3 font-serif text-3xl">Spa &amp; Wellness</h3><p class="mt-3 text-sm leading-6 text-cocoa">Nourishing rituals for healthy skin and a luminous coat.</p><a href="#contact" aria-label="Book Spa and Wellness" class="arrow-button mt-5 flex h-9 w-9 items-center justify-center rounded-full border border-cocoa/30 text-cocoa">↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="relative overflow-hidden bg-sand/50 py-24 sm:py-32">
+      <div class="absolute right-[-5rem] top-8 h-72 w-72 rounded-full border border-gold/30"></div>
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:px-8">
+        <div class="about-image relative h-[27rem] overflow-hidden rounded-[12rem_12rem_1rem_1rem] shadow-soft sm:h-[36rem]">
+          <img class="image-cover" src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=900&q=88" alt="A relaxed dog receiving thoughtful care">
+        </div>
+        <div>
+          <p class="about-copy eyebrow mb-5">Our promise</p>
+          <h2 class="about-copy max-w-3xl font-serif text-5xl leading-[1.04] sm:text-7xl">More than grooming.<br><span class="text-cocoa">It's love in every detail.</span></h2>
+          <p class="about-copy mt-7 max-w-xl text-base leading-8 text-cocoa">We welcome every dog as if they were our own. From the first hello to the finishing brush, our groomers work with patience, kindness and close attention to comfort.</p>
+          <div class="about-copy mt-9 grid max-w-xl grid-cols-2 gap-5 border-t soft-line pt-6">
+            <div><p class="font-serif text-4xl text-cocoa">01</p><p class="mt-2 text-xs font-bold uppercase tracking-[.14em]">Unhurried appointments</p></div>
+            <div><p class="font-serif text-4xl text-cocoa">02</p><p class="mt-2 text-xs font-bold uppercase tracking-[.14em]">Tailored to every dog</p></div>
+          </div>
+          <svg class="about-copy mt-8 h-20 w-48 text-cocoa/50" viewBox="0 0 220 90" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M21 65c12-26 24-35 40-31 9 2 15 10 28 11 22 1 22-20 37-24 15-4 21 10 27 24 6 15 20 16 38 16M56 34c-6-17-1-23 8-16M128 21c-2-14 7-18 15-8M84 46c-4 14 1 22 12 25m34-36c1 17-3 27-13 36M45 67h124"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="overflow-hidden bg-ivory py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div><p class="eyebrow mb-4">Happy clients</p><h2 class="font-serif text-5xl sm:text-7xl">Fresh from the studio</h2></div>
+          <p class="max-w-sm text-sm leading-7 text-cocoa">A glimpse at the polished coats and happy faces that leave our doors.</p>
+        </div>
+      </div>
+      <div class="gallery-scroll overflow-hidden py-3">
+        <div class="gallery-track flex w-max gap-5 px-5 lg:px-8">
+          <figure class="gallery-card h-80 w-64 shrink-0 overflow-hidden rounded-[8rem_8rem_1rem_1rem] sm:h-[26rem] sm:w-80"><img class="image-cover" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=650&q=85" alt="Happy groomed beagle"></figure>
+          <figure class="gallery-card h-80 w-64 shrink-0 overflow-hidden rounded-[8rem_8rem_1rem_1rem] sm:h-[26rem] sm:w-80"><img class="image-cover" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=650&q=85" alt="Polished golden retriever"></figure>
+          <figure class="gallery-card h-80 w-64 shrink-0 overflow-hidden rounded-[8rem_8rem_1rem_1rem] sm:h-[26rem] sm:w-80"><img class="image-cover" src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=650&q=85" alt="Well-groomed small dog"></figure>
+          <figure class="gallery-card h-80 w-64 shrink-0 overflow-hidden rounded-[8rem_8rem_1rem_1rem] sm:h-[26rem] sm:w-80"><img class="image-cover" src="https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=650&q=85" alt="Happy dog posing after grooming"></figure>
+          <figure class="gallery-card h-80 w-64 shrink-0 overflow-hidden rounded-[8rem_8rem_1rem_1rem] sm:h-[26rem] sm:w-80"><img class="image-cover" src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=650&q=85" alt="Well-groomed dog enjoying the outdoors"></figure>
+          <figure class="gallery-card h-80 w-64 shrink-0 overflow-hidden rounded-[8rem_8rem_1rem_1rem] sm:h-[26rem] sm:w-80"><img class="image-cover" src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=650&q=85" alt="Small happy dog after grooming"></figure>
+        </div>
+      </div>
+      <div class="testimonial mx-auto mt-12 max-w-xl px-5 text-center">
+        <p class="font-serif text-3xl leading-snug text-cocoa sm:text-4xl">“The best grooming experience we've had. Milo came home happy, clean and looking amazing.”</p>
+        <p class="eyebrow mt-5">— Sarah &amp; Milo</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="bg-cream py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto mb-12 max-w-2xl text-center"><p class="eyebrow mb-4">Simple pricing</p><h2 class="font-serif text-5xl sm:text-7xl">Care, beautifully considered</h2><p class="mt-5 text-sm leading-7 text-cocoa">Final pricing may vary by breed, coat condition and size.</p></div>
+        <div class="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
+          <article class="price-card rounded-lg border soft-line bg-ivory p-7 sm:p-8"><p class="eyebrow">01 / Refresh</p><h3 class="mt-5 font-serif text-4xl">Essential Bath</h3><p class="mt-4 text-sm leading-6 text-cocoa">A gentle wash, blow dry, brush and finishing fragrance.</p><p class="mt-8 font-serif text-5xl text-cocoa"><span class="text-2xl">$</span>45<span class="font-sans text-xs uppercase tracking-widest"> &nbsp;from</span></p><a href="#contact" class="btn-line mt-7 block rounded-full border border-cocoa/35 px-5 py-3 text-center text-xs font-bold uppercase tracking-[.14em]">Choose Treatment</a></article>
+          <article class="price-card relative rounded-lg border border-gold/60 bg-cocoa p-7 text-ivory shadow-soft sm:p-8"><p class="absolute right-5 top-5 rounded-full bg-ivory/15 px-3 py-1 text-[9px] font-bold uppercase tracking-widest">Most loved</p><p class="text-[.68rem] font-bold uppercase tracking-[.23em] text-sand">02 / Complete</p><h3 class="mt-5 font-serif text-4xl">Signature Groom</h3><p class="mt-4 text-sm leading-6 text-sand">Our complete bath, trim, style and detailed paw care ritual.</p><p class="mt-8 font-serif text-5xl"><span class="text-2xl">$</span>85<span class="font-sans text-xs uppercase tracking-widest"> &nbsp;from</span></p><a href="#contact" class="btn-fill mt-7 block rounded-full bg-ivory px-5 py-3 text-center text-xs font-bold uppercase tracking-[.14em] text-cocoa">Choose Treatment</a></article>
+          <article class="price-card rounded-lg border soft-line bg-ivory p-7 sm:p-8"><p class="eyebrow">03 / Indulge</p><h3 class="mt-5 font-serif text-4xl">Luxury Spa</h3><p class="mt-4 text-sm leading-6 text-cocoa">A restorative groom with skin, coat and wellness extras.</p><p class="mt-8 font-serif text-5xl text-cocoa"><span class="text-2xl">$</span>120<span class="font-sans text-xs uppercase tracking-widest"> &nbsp;from</span></p><a href="#contact" class="btn-line mt-7 block rounded-full border border-cocoa/35 px-5 py-3 text-center text-xs font-bold uppercase tracking-[.14em]">Choose Treatment</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="relative overflow-hidden bg-sand py-24 text-center sm:py-32">
+      <div class="absolute left-1/2 top-1/2 h-[27rem] w-[27rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/40"></div>
+      <div class="cta-copy relative mx-auto max-w-3xl px-5"><p class="eyebrow mb-5">Appointments are now open</p><h2 class="font-serif text-6xl leading-none sm:text-8xl">Ready to pamper your pup?</h2><p class="mx-auto mt-6 max-w-xl text-base leading-7 text-cocoa">Give your companion the calm, thoughtful care they deserve.</p><a href="mailto:hello@pawfectstudio.com?subject=Appointment%20Request" class="btn-fill mt-8 inline-block rounded-full bg-cocoa px-8 py-4 text-xs font-bold uppercase tracking-[.14em] text-white">Book Appointment</a></div>
+      <div class="cta-copy relative mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-3 px-5 sm:grid-cols-4"><p class="text-[10px] font-bold uppercase tracking-[.14em]">Easy Online Booking</p><p class="text-[10px] font-bold uppercase tracking-[.14em]">Tailored Care</p><p class="text-[10px] font-bold uppercase tracking-[.14em]">Safe &amp; Hygienic</p><p class="text-[10px] font-bold uppercase tracking-[.14em]">Experienced Groomers</p></div>
+    </section>
+  </main>
+
+  <footer class="bg-ink py-14 text-sand">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:px-8">
+      <div><a href="#home" class="font-serif text-3xl text-ivory">Pawfect</a><p class="mt-1 text-[9px] font-bold uppercase tracking-[.3em] text-latte">Grooming Studio</p><p class="mt-5 max-w-sm text-sm leading-6 text-latte">A boutique dog grooming studio devoted to gentle care, polished coats and happy companions.</p></div>
+      <div><p class="text-xs font-bold uppercase tracking-[.16em] text-ivory">Quick links</p><div class="mt-4 flex flex-col gap-3 text-sm text-latte"><a href="#services">Services</a><a href="#about">Our promise</a><a href="#pricing">Pricing</a></div></div>
+      <div><p class="text-xs font-bold uppercase tracking-[.16em] text-ivory">Visit us</p><div class="mt-4 space-y-3 text-sm leading-6 text-latte"><p>123 Willow Lane<br>Greenfield, CA 93927</p><a href="tel:+15550142889">(555) 014-2889</a></div></div>
+      <div><p class="text-xs font-bold uppercase tracking-[.16em] text-ivory">Stay social</p><div class="mt-4 flex gap-3"><a href="#" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-latte/35 text-xs">ig</a><a href="#" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-full border border-latte/35 text-xs">f</a><a href="#" aria-label="Pinterest" class="flex h-9 w-9 items-center justify-center rounded-full border border-latte/35 text-xs">p</a></div></div>
+    </div>
+    <div class="mx-auto mt-12 max-w-7xl border-t border-latte/20 px-5 pt-5 text-[10px] uppercase tracking-widest text-latte/70 lg:px-8">© <span id="year"></span> Pawfect Grooming Studio. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuButton = document.getElementById("menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+    menuButton.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      menuButton.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll("#mobile-menu a").forEach(link => link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuButton.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+
+    if (window.gsap && window.ScrollTrigger && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero entrance timeline
+      const heroTimeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+      heroTimeline.from("#navbar", { y: -90, opacity: 0, duration: 1 })
+        .from(".hero-copy", { y: 34, opacity: 0, duration: 1, stagger: .14 }, "-=.45")
+        .from(".hero-visual", { y: 35, scale: .96, opacity: 0, duration: 1.25 }, "-=.8")
+        .from(".trust-item", { y: 18, opacity: 0, duration: .65, stagger: .1 }, "-=.55");
+
+      // Hero image depth on scroll
+      gsap.to(".hero-image img", { scale: 1.12, yPercent: 6, ease: "none", scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: 1.2 } });
+
+      // Card reveals finish cleanly even when a visitor scrolls quickly.
+      const revealCards = (selector, trigger, y = 42) => {
+        const cards = gsap.utils.toArray(selector);
+        gsap.fromTo(cards,
+          { y, autoAlpha: 0 },
+          {
+            y: 0, autoAlpha: 1, duration: .62, stagger: .07, ease: "power3.out",
+            onComplete: () => gsap.set(cards, { clearProps: "transform,opacity,visibility" }),
+            scrollTrigger: { trigger, start: "top 76%", once: true, fastScrollEnd: true }
+          }
+        );
+      };
+
+      // Service cards reveal
+      revealCards(".service-card", "#services", 48);
+
+      // Promise section reveal
+      gsap.from(".about-image", { x: -45, opacity: 0, duration: 1.15, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 72%" } });
+      gsap.from(".about-copy", { y: 28, opacity: 0, duration: .85, stagger: .14, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 68%" } });
+
+      // Gallery reveal and smooth horizontal motion as the section passes by
+      revealCards(".gallery-card", "#gallery", 38);
+      const galleryTrack = document.querySelector(".gallery-track");
+      const galleryDistance = () => Math.max(0, galleryTrack.scrollWidth - document.documentElement.clientWidth);
+      gsap.to(galleryTrack, {
+        x: () => -Math.min(galleryDistance(), document.documentElement.clientWidth * .58),
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#gallery",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1.15,
+          invalidateOnRefresh: true
+        }
+      });
+      gsap.from(".testimonial", { y: 24, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".testimonial", start: "top 88%" } });
+
+      // Pricing and final CTA reveals
+      revealCards(".price-card", "#pricing", 48);
+      gsap.from(".cta-copy", { y: 36, opacity: 0, duration: 1, stagger: .18, ease: "power3.out", scrollTrigger: { trigger: "#contact", start: "top 72%" } });
+    }
+  </script>
+</body>
+</html>
